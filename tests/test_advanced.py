@@ -861,12 +861,15 @@ def test_first_download_holds_capture_lease(store):
         env = dict(os.environ)
         src = str(Path(__file__).resolve().parents[1] / "src")
         env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
+        env["PYTHONIOENCODING"] = "utf-8"
         child = subprocess.run(
             [sys.executable, "-c", script, str(store.root), capture_id],
             check=False,
             env=env,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=20,
         )
         assert child.returncode == 3, child.stdout + child.stderr

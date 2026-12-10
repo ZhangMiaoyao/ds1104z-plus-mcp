@@ -22,6 +22,8 @@
 
 ### Fixed
 
+- Windows GitHub Actions：测试子进程打印锁超时中文异常时强制 UTF-8，
+  避免 cp1252 `UnicodeEncodeError` 让 CI 失败；无运行时行为变化。
 - 长采集首次下载在首帧读取后、发布进度前持久化完整签名（IDN/帧间隔/
   采样率/preamble）；缺少签名的 legacy partial capture 现在拒绝自动续传。
 - 全部帧已 checkpoint、尚未 finalize 的续传分支现在同样校验点数、采样率、
