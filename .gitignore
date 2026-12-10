@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Generated measurements and logs
+captures/*
+!captures/.gitkeep
+logs/
+server.log
+
+# Local-only reference material — not redistributed with the source:
+# vendor manuals (copyright RIGOL) and third-party research copies.
+docs/vendor/
+docs/research/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local-only internal work records (not part of the public repository)
+/internal/
+/docs/sessions/
+/docs/notes/*.md
+/scripts/probes/
+/CLAUDE.md
+/scripts/start_codex_remote.ps1

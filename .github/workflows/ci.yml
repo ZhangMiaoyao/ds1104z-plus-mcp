@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: python -m ruff check src tests
+      - name: Contract check
+        if: matrix.python-version == '3.12'
+        run: python scripts/contracts.py --check
+      - name: Personal info check
+        if: matrix.python-version == '3.12'
+        run: python scripts/check_personal_info.py
+      - name: Test
+        run: python -m pytest -q
+
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Build artifacts
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Install wheel
+        shell: bash
+        run: |
+          python -m pip install --force-reinstall dist/*.whl
+          ds1104z-cli --help >/dev/null
+          python -c "from ds1104z_mcp.instrument import DS1104Z; from ds1104z_mcp.transport_caps import TransportCapabilities; print('wheel import OK')"
+      - name: Install sdist
+        shell: bash
+        run: |
+          python -m venv sdist-venv
+          sdist-venv/Scripts/pip install dist/*.tar.gz
+          sdist-venv/Scripts/ds1104z-cli --help >/dev/null
+          echo "sdist import OK"

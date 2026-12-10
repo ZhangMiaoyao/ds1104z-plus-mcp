@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ds1104z-mcp"
+version = "0.2.0"
+description = "MCP server and Python driver for the Rigol DS1104Z-Plus oscilloscope over LAN SCPI / USBTMC"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "mcp>=1.28,<2",
+    "numpy>=2.0",
+    "python-vxi11>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8.0", "ruff>=0.8"]
+usb = ["python-usbtmc>=0.8", "libusb-package>=1.0"]
+
+[project.scripts]
+ds1104z-mcp = "ds1104z_mcp.server:main"
+ds1104z-cli = "ds1104z_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
