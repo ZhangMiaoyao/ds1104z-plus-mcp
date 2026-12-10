@@ -65,25 +65,21 @@ RAW 读取必须先 STOP，读取期间示波器不再采样；单次连续窗�
 > 详细安装、LAN/USB 驱动、Zadig、MCP JSON 配置、防火墙与排障见
 > **[docs/setup.md](docs/setup.md)**。
 
-## 界面预览
+## 实际采集示例
 
-自包含 HTML 查看器，不依赖服务器。模拟通道显示 min/max 包络，数字通道用
-跳变 RLE 保留完整时间轴；模拟和数字可以共享同一条时间轴。
+[![真实三通道 RAW 采集](docs/images/waveform-preview.png)](docs/images/waveform-preview.png)
 
-### 模拟 + 16 路数字混合
+同一组 RAW 采集数据：CH1/CH2 为 1 kHz 正交正弦，CH3 为 TTL 同步；
+3,000 点/通道、500 kSa/s、6 ms 窗口。图中显示全部采样点，不是屏幕抽稀。
 
-[![模拟与数字混合查看器](docs/images/mixed-viewer.png)](docs/images/mixed-viewer.png)
+## 自包含 HTML 查看器
 
-### 16 路数字通道
-
-[![16 路数字查看器](docs/images/digital-16lane.png)](docs/images/digital-16lane.png)
-
-### 模拟通道
-
-[![模拟通道查看器](docs/images/analog-viewer.png)](docs/images/analog-viewer.png)
-
-可直接打开的示例文件：
-[`docs/examples/demo_120k_viewer.html`](docs/examples/demo_120k_viewer.html)。
+模拟通道显示 min/max 包络，数字通道用跳变 RLE 保留完整时间轴，两者可共享
+同一时间轴。可直接打开
+[`docs/examples/demo_120k_viewer.html`](docs/examples/demo_120k_viewer.html)；
+截图见 [混合](docs/images/mixed-viewer.png)、
+[16 路数字](docs/images/digital-16lane.png)、
+[模拟通道](docs/images/analog-viewer.png)。
 
 ## 项目结构
 

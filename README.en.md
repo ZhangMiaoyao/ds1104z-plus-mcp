@@ -36,26 +36,24 @@ or repeated triggers; they are not gap-free continuous recordings.
 - Offline mock tests cover the main paths; 197 pytest tests pass.
 - First public release: tag `v0.2.0`; release artifacts are produced as wheel + sdist.
 
-## Viewer screenshots
+## Real capture example
 
-Self-contained HTML, no server required. Analog traces use min/max envelopes;
-digital lanes use transition RLE while preserving the full time axis; analog and
-digital views can share one time axis.
+[![Real three-channel RAW capture](docs/images/waveform-preview.png)](docs/images/waveform-preview.png)
 
-### Analog + 16 digital lanes
+One RAW acquisition set: CH1/CH2 are 1 kHz quadrature sine waves and CH3 is a
+TTL sync signal; 3,000 points per channel, 500 kSa/s, 6 ms window. Every sample
+is plotted, not the decimated screen trace.
 
-[![Mixed analog and digital viewer](docs/images/mixed-viewer.png)](docs/images/mixed-viewer.png)
+## Self-contained HTML viewer
 
-### 16 digital lanes
-
-[![16-lane digital viewer](docs/images/digital-16lane.png)](docs/images/digital-16lane.png)
-
-### Analog channels
-
-[![Analog viewer](docs/images/analog-viewer.png)](docs/images/analog-viewer.png)
-
-Ready-to-open example:
-[`docs/examples/demo_120k_viewer.html`](docs/examples/demo_120k_viewer.html).
+Analog traces use min/max envelopes; digital lanes use transition RLE while
+preserving the full time axis; analog and digital views can share one time axis.
+Open
+[`docs/examples/demo_120k_viewer.html`](docs/examples/demo_120k_viewer.html)
+directly; screenshots:
+[mixed](docs/images/mixed-viewer.png),
+[16 digital lanes](docs/images/digital-16lane.png),
+[analog](docs/images/analog-viewer.png).
 
 ## Requirements
 
