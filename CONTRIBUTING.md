@@ -27,6 +27,16 @@ python -m ruff check src tests
   示波器来恢复连接（客户端 RST/重连优先）。
 - **第三方内容**：`docs/vendor/`、`docs/research/` 仅本地参考，不提交。
 
+## 仓库边界与内部记录
+
+- 公开仓库是从脱敏工作树重建的干净历史；不要在提交中写入内网 IP、
+  仪器序列号、Windows 用户路径、口令或密钥。
+- `docs/notes/*.md`（`contracts/` 除外）和 `docs/sessions/` 是本地维护/评审
+  记录，默认被 `.gitignore` 排除，不随公开仓库分发。
+- `docs/vendor/` 和 `docs/research/` 是本地参考资料，不提交。
+- README 的“当前状态”只描述产品能力、验证范围和限制；仓库维护、脱敏和
+  内部记录边界写在本文件或 `docs/README.md`。
+
 ## 提交信息
 
 使用祈使句、说明“为什么”而非只写“改了什么”。一个提交尽量只做一件事。

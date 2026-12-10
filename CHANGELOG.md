@@ -99,8 +99,9 @@
   （CH1/CH2 1 kHz 正交正弦、CH3 TTL），替换三张查看器截图；截图保留为链接。
 - 新增 `docs/release.md`：记录 v0.2.0 发行物、验证范围、README 示例数据来源、
   发布校验清单和已知限制。
-- 公开仓库：<https://github.com/ZhangMiaoyao/ds1104z-plus-mcp>；Git 历史已脱敏，
-  公开提交作者仅使用真实姓名和 GitHub noreply 邮箱。
+- README 的“当前状态”改为产品能力/验证/限制；脱敏历史、内部记录边界等
+  维护者说明移至 `CONTRIBUTING.md`。
+- 公开仓库：<https://github.com/ZhangMiaoyao/ds1104z-plus-mcp>。
 
 ## [0.1.0] - 2026-12-08
 

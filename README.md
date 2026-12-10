@@ -38,16 +38,11 @@ RAW 读取必须先 STOP，读取期间示波器不再采样；单次连续窗�
 - **82 个 MCP 工具 / 78 个 CLI 子命令 / 197 项 pytest**，ruff 无告警。
 - LAN（VXI-11）与 USB（USBTMC）均已跑通 24 Mpts 单通道全量；USB 24M 实测
   5477 s（约 1 h 32 min），长采集时建议关闭蜂鸣器。
-- 高级触发矩阵、录制/续传、LA、软件解码、架构审核 P1 修复均已真机验证。
-- 重构后 USB 真机矩阵 73/73 通过（含 1.2M 点长采集）；LAN/VXI-11 矩阵
-  75/75，MCP 82/82 工具、CLI 198/198 检查通过（含 24M 点采集）。
-  24M 点采集已用 LAN/VXI-11 验证。
+- 高级触发、录制/续传、LA、软件解码均已真机验证。
+- 真机矩阵：LAN/VXI-11 75/75；MCP 82/82 工具、CLI 198/198 检查；USB 73/73
+  （含 1.2M 点长采集），均含 24M 点采集。
 - **未验证**：示波器 PAR/SPI 硬件解码（命令已封装，缺接线）；数字帧栈离线
   查看器、Capture History Viewer 尚未实现。
-- 架构重构 M0-M5 已完成：instrument 域拆分、持久化契约、strict mock、
-  共享命令层、显式传输能力对象；M6 发布工程已具备干净 wheel/sdist 与 CI
-  package job。
-- 本仓库为脱敏后的公开源码树；内部会话/评审记录不随仓库分发。
 - 公开仓库：<https://github.com/ZhangMiaoyao/ds1104z-plus-mcp>；首个公开版本
   tag 为 `v0.2.0`，发行物、验证范围与示例数据来源见
   [docs/release.md](docs/release.md)。
