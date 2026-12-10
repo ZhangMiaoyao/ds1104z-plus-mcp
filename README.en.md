@@ -34,7 +34,9 @@ or repeated triggers; they are not gap-free continuous recordings.
   record/playback, serial decoding.
 - 82 MCP tools and a standalone CLI (`ds1104z-cli`, 78 subcommands).
 - Offline mock tests cover the main paths; 197 pytest tests pass.
-- First public release: tag `v0.2.0`; release artifacts are produced as wheel + sdist.
+- Public repository: <https://github.com/ZhangMiaoyao/ds1104z-plus-mcp>. The first
+  public release is `v0.2.0`; see [docs/release.md](docs/release.md) for artifacts,
+  validation scope and the source of the README example capture.
 
 ## Real capture example
 

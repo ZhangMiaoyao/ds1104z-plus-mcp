@@ -48,7 +48,9 @@ RAW 读取必须先 STOP，读取期间示波器不再采样；单次连续窗�
   共享命令层、显式传输能力对象；M6 发布工程已具备干净 wheel/sdist 与 CI
   package job。
 - 本仓库为脱敏后的公开源码树；内部会话/评审记录不随仓库分发。
-- 首个公开版本 tag：`v0.2.0`；发布包见 `dist/` 或 GitHub Release。
+- 公开仓库：<https://github.com/ZhangMiaoyao/ds1104z-plus-mcp>；首个公开版本
+  tag 为 `v0.2.0`，发行物、验证范围与示例数据来源见
+  [docs/release.md](docs/release.md)。
 
 ## 环境与依赖
 

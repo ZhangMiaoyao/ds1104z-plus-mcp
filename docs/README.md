@@ -12,6 +12,7 @@ DS1104Z-Plus MCP 的全部文档按用途分组。面向使用者的入口是根
 | [requirements.md](requirements.md) | 定位、目标/非目标、功能与非功能需求、验收标准 |
 | [architecture.md](architecture.md) | 分层、数据流、关键设计 |
 | [open-source-comparison.md](open-source-comparison.md) | 与社区 MCP 项目的覆盖度对比 |
+| [release.md](release.md) | 公开发布物、验证范围、README 示例数据来源、发布校验清单 |
 
 ## 协议与硬件
 
@@ -37,9 +38,21 @@ DS1104Z-Plus MCP 的全部文档按用途分组。面向使用者的入口是根
 这两个目录已被 `.gitignore` 排除，公开发布时不包含其内容；需要手册请从
 RIGOL 官网获取对应型号的最新版本。
 
+## 本地内部记录（不随仓库分发）
+
+| 位置 | 内容 |
+|---|---|
+| `notes/` | 重构、评审、真机矩阵等内部笔记；`notes/contracts/` 例外，随仓库公开 |
+| `sessions/` | 每日实质性会话记录 |
+
+这些内部记录默认被 `.gitignore` 排除，只在本地工作树中查看；公开文档中需要
+引用时使用纯文本路径，不假设读者能访问本地文件。
+
 ## 维护约定
 
 - 新增功能：同步更新 `requirements.md`（若需求变化）、README 工具表、
   `scpi-coverage.md`、`hardware-checklist.md`。
+- 发布新版本：更新 `CHANGELOG.md` 和 `release.md`，记录发行物、验证范围、
+  示例数据来源和已知限制。
 - 文档中的路径使用仓库相对路径；命令尽量可直接复制执行。
 - 不在文档中写入明文口令、密钥或第三方受版权保护的全文。

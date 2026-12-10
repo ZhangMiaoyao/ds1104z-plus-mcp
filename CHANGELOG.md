@@ -89,6 +89,18 @@
   含 MCP/CLI 24M 点采集。记录见 `docs/notes/hw-refactor-matrix-20261210.md`。
 - 修复 autoscale 在 00.04.05.SP2 上约 20 s 同步占用导致默认 15 s 查询超时、
   VXI-11 断链的问题；改为最长 45 s 等待并回读状态。
+- 发布 wheel 改从干净 sdist 构建，移除旧构建目录残留的
+  `ds1104z_mcp/instrument.py`；旧包运行时仍通过 `instrument/` 包导入，
+  但新发行物不再夹带重构前文件。
+
+### Documentation
+
+- README / README.en 改用同一组真实 RAW 三通道采集生成主图
+  （CH1/CH2 1 kHz 正交正弦、CH3 TTL），替换三张查看器截图；截图保留为链接。
+- 新增 `docs/release.md`：记录 v0.2.0 发行物、验证范围、README 示例数据来源、
+  发布校验清单和已知限制。
+- 公开仓库：<https://github.com/ZhangMiaoyao/ds1104z-plus-mcp>；Git 历史已脱敏，
+  公开提交作者仅使用真实姓名和 GitHub noreply 邮箱。
 
 ## [0.1.0] - 2026-12-08
 
