@@ -67,12 +67,23 @@ RAW 读取必须先 STOP，读取期间示波器不再采样；单次连续窗�
 
 ## 界面预览
 
-自包含 HTML 查看器，不依赖服务器；模拟通道显示包络，数字通道用跳变 RLE
-保留完整时间轴。示例文件：[`docs/examples/demo_120k_viewer.html`](docs/examples/demo_120k_viewer.html)。
+自包含 HTML 查看器，不依赖服务器。模拟通道显示 min/max 包络，数字通道用
+跳变 RLE 保留完整时间轴；模拟和数字可以共享同一条时间轴。
 
-| 模拟通道 | 数字 16 路 | 模拟 + 数字混合 |
-|---|---|---|
-| [![模拟查看器](docs/images/analog-viewer.png)](docs/images/analog-viewer.png) | [![数字查看器](docs/images/digital-16lane.png)](docs/images/digital-16lane.png) | [![混合查看器](docs/images/mixed-viewer.png)](docs/images/mixed-viewer.png) |
+### 模拟 + 16 路数字混合
+
+[![模拟与数字混合查看器](docs/images/mixed-viewer.png)](docs/images/mixed-viewer.png)
+
+### 16 路数字通道
+
+[![16 路数字查看器](docs/images/digital-16lane.png)](docs/images/digital-16lane.png)
+
+### 模拟通道
+
+[![模拟通道查看器](docs/images/analog-viewer.png)](docs/images/analog-viewer.png)
+
+可直接打开的示例文件：
+[`docs/examples/demo_120k_viewer.html`](docs/examples/demo_120k_viewer.html)。
 
 ## 项目结构
 
